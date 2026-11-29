@@ -1,0 +1,67 @@
+## 1. Explain AT LEAST TWO of the seven steps of Machine Learning as you would explain to a friend that
+knows nothing about Machine Learning
+
+Machine learning is a way for a computer to learn patterns from examples. For example, it can look at information about students and their exam results. Later, it may use those patterns to make a guess about a new student. Its guess is not always right.
+
+## Gathering data
+
+Data means information. Gathering data means collecting examples that are useful for answering a question. In this example, our question is: "Can information about study hours help us understand exam results?"
+
+We could collect students' study hours and exam results:
+
+| Student | Study hours | Passed? |
+|---|---:|---|
+| A | 5 | Yes |
+| B | 8 | Yes |
+| C | 2 | No |
+
+Each row is one student's information. Each column tells us what kind of information we collected. "Study hours" is one detail, and "Passed?" is the result we want to understand.
+
+These few rows are only an example. In real life, we would usually need many examples. The information should also be collected carefully and with permission. If the examples do not represent the people or situations we care about, the computer may not make useful guesses for them.
+
+## Cleaning data
+
+Collected information can have mistakes, missing details, or different ways of writing the same thing. Cleaning data means checking it and correcting problems when we can.
+
+For example, we might find:
+
+| Student | Study hours | Passed? |
+|---|---:|---|
+| A | 5 | Yes |
+| A | 5 | Yes |
+| B | ten | Yes |
+| C | *(missing)* | No |
+
+Here, A appears twice, B's study hours are written as a word, and C's study hours are missing.
+
+- If we confirm A's row is a duplicate, we can remove one copy.
+- We can write B's value as `10` so it uses the same number format as the other rows.
+- We should check the original source for C's missing value. We should not guess it. If we cannot find it, we need to decide how to handle the missing information.
+
+Cleaning does not mean changing information just to get the result we want. We should keep accurate information and make a note of important changes.
+
+## Why does this matter?
+
+If the information is wrong, incomplete, or unsuitable, the computer may learn misleading patterns and make poor guesses. Gathering useful examples and checking them helps the computer learn from better information.
+
+## 2. What application of Machine Learning did you discover while researching?
+a. How does Machine Learning improve or replace existing solutions?
+b. Is the application in development or actively being used by companies/institutions?
+
+One application of Machine Learning in data engineering is detecting unusual data in data pipelines. A data pipeline moves and processes information from one place to another. 
+
+For example, an online store may usually receive about 1,000 order records each day. If it suddenly receives only 100, the system can alert the data team that a file may be missing or a pipeline may have stopped working.
+
+### a. How it improves existing solutions
+
+In the past, people often had to check reports themselves or write fixed rules, such as sending an alert whenever the number of records fell below a set amount. Machine Learning can learn normal patterns from past data and flag unexpected changes, even when a team has not written a specific rule for that problem.
+
+ For example, it might notice that a delivery company's records suddenly have many missing addresses, even if the total number of records looks normal. It helps people find problems sooner, but it does not always replace human checks because it can make mistakes.
+
+### b. Is it being used?
+
+Yes. Some companies and institutions use data-monitoring tools that apply Machine Learning to help find unusual changes and data pipeline problems. Data teams can investigate the alerts and decide what action to take.
+
+## 3. Describe AT LEAST ONE ethical concern using Machine Learning for this application?
+
+One ethical concern is that the system might incorrectly flag valid data as a problem. For example, sales could increase a lot during a holiday, and the system might treat that normal event as an error. If people automatically remove or ignore the data, reports and decisions could be wrong. A person should review important alerts before taking action. Another concern is privacy: order or delivery records may include customers' names and addresses. Companies should only use the information they need, limit who can see it, and protect it from being exposed.
